@@ -23,6 +23,22 @@ describe('Componente EmojiPalette', () => {
     expect(handleReact).toHaveBeenCalledWith('😂');
   });
 
+  it('permanece no fluxo do layout e respeita a área segura inferior', () => {
+    render(
+      <EmojiPalette
+        emojis={emojis}
+        onReact={vi.fn()}
+        cooldownTotalSeconds={5}
+        nextAllowedAt={null}
+      />
+    );
+
+    const palette = screen.getByRole('toolbar', { name: 'Paleta de reações' });
+    expect(palette).toHaveClass('shrink-0');
+    expect(palette).not.toHaveClass('fixed');
+    expect(palette.className).toContain('env(safe-area-inset-bottom)');
+  });
+
   it('ignora o clique sem lançar erro visual durante o cooldown (RF-014)', () => {
     const handleReact = vi.fn();
     render(

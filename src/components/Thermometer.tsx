@@ -166,7 +166,7 @@ export const Thermometer: React.FC<ThermometerProps> = ({
         </svg>
 
         {/* Emoji ou rosto amigável dentro do bulbo */}
-        <div className="absolute bottom-5 sm:bottom-6 left-1/2 -translate-x-1/2 flex items-center justify-center w-16 h-16 pointer-events-none">
+        <div className="absolute top-[79.1667%] left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center w-16 h-16 pointer-events-none">
           {dominantEmoji ? (
             <span
               className={`text-4xl transition-transform duration-300 ${

@@ -369,7 +369,7 @@ export const RoomPage: React.FC = () => {
   const activeSummary = summaries[currentWindow] || null;
 
   return (
-    <div className="min-h-screen flex flex-col relative pb-28 pt-3 px-3 sm:px-6 max-w-xl mx-auto overflow-x-hidden">
+    <div className="w-full h-dvh flex flex-col relative pt-3 overflow-hidden">
       {/* Banner de notificações suaves (topo) */}
       <NotificationBanner
         type={bannerType}
@@ -384,63 +384,65 @@ export const RoomPage: React.FC = () => {
         onComplete={handleRemoveFloating}
       />
 
-      {/* Topo: Nome da sala, tempo restante e participantes */}
-      <header className="flex items-center justify-between gap-2 py-2 px-1 border-b border-termo-navy/10">
-        <div className="flex-1 min-w-0 pr-2">
-          <h1 className="font-display font-semibold text-base sm:text-lg text-termo-navy truncate">
-            {room.name || i18n.app.title}
-          </h1>
-          <div className="flex items-center gap-3 text-xs text-termo-navy/60 font-body mt-0.5">
-            <span className="flex items-center gap-1 font-mono">
-              <Clock className="w-3.5 h-3.5 text-termo-coral" />
-              {timeLeftStr}
-            </span>
-            <span className="flex items-center gap-1">
-              <Users className="w-3.5 h-3.5 text-termo-yellow" />
-              {participantCount}{' '}
-              {participantCount === 1
-                ? i18n.room.participantsCount.replace('{count} ', '')
-                : i18n.room.participantsCountPlural.replace('{count} ', '')}
-            </span>
+      <div className="w-full max-w-xl mx-auto px-3 sm:px-6 flex-1 min-h-0 flex flex-col">
+        {/* Topo: Nome da sala, tempo restante e participantes */}
+        <header className="shrink-0 flex items-center justify-between gap-2 py-2 px-1 border-b border-termo-navy/10">
+          <div className="flex-1 min-w-0 pr-2">
+            <h1 className="font-display font-semibold text-base sm:text-lg text-termo-navy truncate">
+              {room.name || i18n.app.title}
+            </h1>
+            <div className="flex items-center gap-3 text-xs text-termo-navy/60 font-body mt-0.5">
+              <span className="flex items-center gap-1 font-mono">
+                <Clock className="w-3.5 h-3.5 text-termo-coral" />
+                {timeLeftStr}
+              </span>
+              <span className="flex items-center gap-1">
+                <Users className="w-3.5 h-3.5 text-termo-yellow" />
+                {participantCount}{' '}
+                {participantCount === 1
+                  ? i18n.room.participantsCount.replace('{count} ', '')
+                  : i18n.room.participantsCountPlural.replace('{count} ', '')}
+              </span>
+            </div>
           </div>
-        </div>
 
-        {/* Controles do criador (se tiver hostToken) */}
-        {hostToken && (
-          <HostControlsSheet
-            onExtend={handleExtend}
-            onCloseRoom={handleClose}
+          {/* Controles do criador (se tiver hostToken) */}
+          {hostToken && (
+            <HostControlsSheet
+              onExtend={handleExtend}
+              onCloseRoom={handleClose}
+            />
+          )}
+        </header>
+
+        {/* Centro (Herói): Termômetro de humor */}
+        <main className="flex-1 min-h-0 overflow-y-auto flex flex-col items-center py-4">
+          <Thermometer
+            summary={activeSummary}
+            windowLabel={currentWindow}
+            className="shrink-0"
           />
-        )}
-      </header>
 
-      {/* Centro (Herói): Termômetro de humor */}
-      <main className="flex-1 flex flex-col items-center justify-center py-4 my-auto">
-        <Thermometer
-          summary={activeSummary}
-          windowLabel={currentWindow}
-          className="my-auto"
-        />
+          {/* Seletor de janela de tempo */}
+          <div className="mt-4 mb-3">
+            <WindowSelector
+              currentWindow={currentWindow}
+              onChangeWindow={setCurrentWindow}
+            />
+          </div>
 
-        {/* Seletor de janela de tempo */}
-        <div className="mt-4 mb-3">
-          <WindowSelector
-            currentWindow={currentWindow}
-            onChangeWindow={setCurrentWindow}
-          />
-        </div>
+          {/* Ranking curto dos 3 emojis mais usados na janela */}
+          {activeSummary && activeSummary.ranking.length > 0 && (
+            <RankingList
+              ranking={activeSummary.ranking}
+              limit={3}
+              className="mt-2"
+            />
+          )}
+        </main>
+      </div>
 
-        {/* Ranking curto dos 3 emojis mais usados na janela */}
-        {activeSummary && activeSummary.ranking.length > 0 && (
-          <RankingList
-            ranking={activeSummary.ranking}
-            limit={3}
-            className="mt-2"
-          />
-        )}
-      </main>
-
-      {/* Rodapé fixo com a paleta de emojis */}
+      {/* Rodapé com a paleta de emojis */}
       <EmojiPalette
         emojis={room.allowedEmojis}
         onReact={handleReact}

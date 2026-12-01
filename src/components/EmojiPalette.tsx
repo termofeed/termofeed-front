@@ -60,7 +60,7 @@ export const EmojiPalette: React.FC<EmojiPaletteProps> = ({
 
   return (
     <footer
-      className="fixed bottom-0 left-0 right-0 z-30 bg-[#FFF6EA]/95 backdrop-blur-md border-t border-[#1B2340]/10 px-3 py-3 sm:py-4 transition-all"
+      className="shrink-0 bg-[#FFF6EA]/95 backdrop-blur-md border-t border-[#1B2340]/10 px-3 pt-3 pb-[calc(0.75rem_+_env(safe-area-inset-bottom))] sm:pt-4 sm:pb-[calc(1rem_+_env(safe-area-inset-bottom))] transition-all"
       role="toolbar"
       aria-label="Paleta de reações"
     >
