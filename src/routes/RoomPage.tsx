@@ -12,6 +12,7 @@ import { NotificationBanner, BannerType } from '../components/NotificationBanner
 import { ErrorState } from '../components/ErrorState';
 import { RoomSummaryView } from './RoomSummaryView';
 import { api } from '../api/client';
+import { saveHostToken, loadHostToken } from '../api/host-token';
 import { RoomSocket, SocketStatus } from '../ws/room-socket';
 import { Room, Summary, SummaryWindow, ApiError } from '../api/types';
 import { RoomWebSocketEvent } from '../api/ws-types';
@@ -65,22 +66,19 @@ export const RoomPage: React.FC = () => {
     if (!code) return;
     const urlHostToken = searchParams.get('adminToken') || searchParams.get('hostToken');
     if (urlHostToken) {
-      try {
-        localStorage.setItem(`termofeed_host_${code}`, urlHostToken);
-        setHostToken(urlHostToken);
-      } catch (err) {
-        console.warn('Erro ao salvar hostToken:', err);
-      }
+      saveHostToken(code, urlHostToken);
+      setHostToken(urlHostToken);
+      // Tira o token da barra de endereço para ele não ir junto se o link for copiado.
+      navigate(`/r/${code}`, { replace: true });
     } else {
-      const stored = localStorage.getItem(`termofeed_host_${code}`);
-      if (stored) setHostToken(stored);
+      setHostToken(loadHostToken(code));
     }
 
     const storedParticipant = localStorage.getItem(`termofeed_participant_${code}`);
     if (storedParticipant) {
       setParticipantToken(storedParticipant);
     }
-  }, [code, searchParams]);
+  }, [code, searchParams, navigate]);
 
   // Função para adicionar emoji flutuante (limite de 40 na tela)
   const spawnFloatingEmoji = useCallback((emoji: string) => {

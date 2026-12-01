@@ -3,6 +3,7 @@ import { useParams, useLocation, useNavigate, Link } from 'react-router-dom';
 import { Copy, Check, ArrowRight, ShieldCheck, Share2 } from 'lucide-react';
 import { Logo } from '../components/Logo';
 import { i18n } from '../i18n/pt-BR';
+import { loadHostToken } from '../api/host-token';
 
 export const RoomCreatedPage: React.FC = () => {
   const { code } = useParams<{ code: string }>();
@@ -17,7 +18,7 @@ export const RoomCreatedPage: React.FC = () => {
   // Carrega hostToken do state ou do localStorage
   const hostToken =
     stateData?.hostToken ||
-    (code ? localStorage.getItem(`termofeed_host_${code}`) : '') ||
+    (code ? loadHostToken(code) : '') ||
     '';
 
   const [copiedShare, setCopiedShare] = useState(false);

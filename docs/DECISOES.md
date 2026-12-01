@@ -30,7 +30,8 @@ Data: 2026-11-18
 - **Decisão:** Nenhum campo obrigatório. O usuário que abre o link pode clicar em "Entrar na sala" imediatamente (com ou sem apelido opcional) e reagir com seu primeiro emoji em 2 cliques no total.
 
 ## 6. Recuperação de Controle pelo Criador (RF-034)
-- **Decisão:** O link de administração gerado após a criação da sala inclui o parâmetro `?adminToken=<token>`. Ao abrir o link em outro navegador ou dispositivo, a aplicação persiste o token no `localStorage` sob a chave `termofeed_host_<code_>` e libera os controles administrativos (Estender e Encerrar).
+- **Decisão:** O link de administração gerado após a criação da sala inclui o parâmetro `?adminToken=<token>`. Ao abrir o link em outro navegador ou dispositivo, a aplicação persiste o token no `sessionStorage` sob a chave `termofeed_host_<code_>` e libera os controles administrativos (Estender e Encerrar).
+- **Revisão (2026-11-30):** O token passou do `localStorage` para o `sessionStorage` (`src/api/host-token.ts`). Com `localStorage`, qualquer aba do mesmo navegador que abrisse o link de participante herdava o token e via o botão Encerrar. Agora só a aba que criou a sala ou abriu o link de administração tem os controles. Recarregar a aba mantém o token. Uma aba nova precisa do link de administração. Tokens antigos no `localStorage` são apagados na leitura.
 
 ## 7. Servidor Caddy e Eliminação de CORS
 - **Decisão:** Uso do Caddy oficial em container multi-stage. O Caddy serve o SPA (`try_files {path} /index.html`), gerencia certificados TLS/HTTPS automáticos via Let's Encrypt com `DOMAIN`, e encaminha chamadas `/api/*` e o upgrade de WebSocket para o container Go `back:8080`. Com isso, todas as requisições ocorrem na mesma origem e CORS é eliminado.

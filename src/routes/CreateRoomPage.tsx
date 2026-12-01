@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ChevronDown, ChevronUp, ArrowRight, Sparkles } from 'lucide-react';
 import { Logo } from '../components/Logo';
 import { api } from '../api/client';
+import { saveHostToken } from '../api/host-token';
 import { i18n, DEFAULT_EMOJIS, AVAILABLE_EMOJIS } from '../i18n/pt-BR';
 
 export const CreateRoomPage: React.FC = () => {
@@ -75,12 +76,8 @@ export const CreateRoomPage: React.FC = () => {
         allowedEmojis: selectedEmojis,
       });
 
-      // Salva hostToken no localStorage (RF-033)
-      try {
-        localStorage.setItem(`termofeed_host_${resp.room.code}`, resp.hostToken);
-      } catch (err) {
-        console.warn('Não foi possível salvar no localStorage:', err);
-      }
+      // Salva hostToken só nesta aba (RF-033)
+      saveHostToken(resp.room.code, resp.hostToken);
 
       // Navega para a tela de sala criada, passando os dados
       navigate(`/created/${resp.room.code}`, {
